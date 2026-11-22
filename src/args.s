@@ -22,48 +22,82 @@ ReadArgs:
 	# rdi is the current index of the argument
 	xor rdi,rdi 
 
+    # rsi hold one bit flags used to check
+    # if certain arguments where given, 1 if given,
+    # 0 infot given
+    # P - Port
+    # A - address
+    # XXXXXXPA
+    xor rsi,rsi
+
 	#the pointer to the function calling (DO NOT CHANGE)
 	pop r10 
 	mov [temp], r10
 
 	# get argc
-	pop rax
-	mov [argc], rax
+	pop rcx 
+	mov [argc], rcx
+    dec rcx # to remove file name 
 
 	pop rax # useless (name of the file)
 
-	#argv[1]
-	pop rdx
-	mov ax, WORD PTR [rdx]
+    #TODO: add multiple arguments
 
-	#check if it is -h
-	cmp ax, 0x682D
-	jnz .NoHelp
+    .LoopArgs:
 
-		jmp PrintHelpInfo
-		
-	.NoHelp:
+        #argv[1]
+        pop rdx
+        mov ax, WORD PTR [rdx]
 
-	# ifnot then it probably is the address	
-	#cmp ax, 0x612D 
-	cmp ax, 0x612D 
-	je .AddressFound
+        #check if it is -h
+        cmp ax, 0x682D
+        jnz .NoHelp
 
-		jmp WriteErrorNoAddress
+            jmp PrintHelpInfo
+            
+        .NoHelp:
 
-	.AddressFound:
+        # ifnot then it probably is the address 	
+        cmp ax, 0x612D  
+        je .AddressFound
 
-	#get address
-	pop rax
-	mov [argv], rax
+        .AddressFound:
 
-	call IpToAdress # convert addres to not string
-	
-	#the pointer to the function calling (DO NOT CHANGE)
-	mov r10, [temp]
-	push r10
+            #change Adress flag
+            xor rsi, 0x01 
 
-	ret
+            #get address
+            pop rax
+            mov [argv], rax
+            
+            #update rcx to avoid SIGSEGV
+            dec rcx
+
+            #save rcx and rsi from getting changed by function call
+            push rcx
+            push rsi
+            call IpToAdress # convert address to not string
+            pop rsi
+            pop rcx
+
+        .AddressNotFound:
+        
+        loop .LoopArgs
+
+    #the pointer to the function calling (DO NOT CHANGE)
+    mov r10, [temp]
+    push r10
+
+    # check if address was found
+    cmp rsi, 0x1
+    jne WriteErrorNoAddress
+
+    #check if the port was found
+    cmp rsi, 0X2
+    
+
+    ret
+
 
 
 PrintHelpInfo:
