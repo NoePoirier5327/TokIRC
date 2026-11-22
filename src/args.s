@@ -13,7 +13,18 @@
 .global StrToNumber
 
 .extern temp 
-.extern StrHelpInfo
+
+# local variables
+.section .data
+
+	StrHelpInfo: .ascii "USAGE: IRCletto [OPTIONS] [SERVER ADDRESS] [SERVER PORT]\n" # 57 bytes long
+	PointerToFunction: .quad 0# used by ReadArgs to save its pointer when reading the stack
+    ipnumber:     .ascii "000"
+
+	argc:         .quad 0             # number of arguments for executable
+	argv:         .quad 0             # char** to argumentas
+
+.section .text
 
 ReadArgs:
 # function responsible for read and interpreting the argument list
@@ -32,7 +43,7 @@ ReadArgs:
 
 	#the pointer to the function calling (DO NOT CHANGE)
 	pop r10 
-	mov [temp], r10
+	mov [PointerToFunction], r10
 
 	# get argc
 	pop rcx 
@@ -85,7 +96,7 @@ ReadArgs:
         loop .LoopArgs
 
     #the pointer to the function calling (DO NOT CHANGE)
-    mov r10, [temp]
+    mov r10, [PointerToFunction]
     push r10
 
     # check if address was found

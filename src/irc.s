@@ -51,31 +51,8 @@
 
 	#/ INITILIASED DATA /
 
-	#/*used by args.s*/
-    .global StrHelpInfo
-
-	StrHelpInfo: .ascii "USAGE: IRCletto [OPTIONS] [SERVER ADDRESS] [SERVER PORT]\n" # 57 bytes long
-	#/*used by args.s*/
-
-
-
-	#/*used by args.S*/
-    .global argc
-    .global argv
-    .global PointerToFunction
-    .global ipnumber
-
-	argc:         .quad 0             # number of arguments for executable
-	argv:         .quad 0             # char** to argumentas
-	PointerToFunction: .quad 0# used by ReadArgs to save its pointer when reading the stack
-    ipnumber:     .ascii "000"
-	#/*used by args.S*/
-
-
 
 	variable:     .quad 0                     # debug variable
-
-
 
 	#/*used by socket.s*/
     .global ipAddress
