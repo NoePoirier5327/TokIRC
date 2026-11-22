@@ -7,21 +7,61 @@
 
 # this file defines functions that mess with stdin or stdout
 
-.section .text
-
 .global GetSizeTerminal
 .global ClearTerminal
 .global ReadUserInput
 .global PrintData
 
-.extern OriginalTerminalSettings
-.extern TerminalSettings
-.extern StrGoRight999Cursor
-.extern StrGoDown999Cursor
-.extern StrPosReport
-.extern PosReportBuffer
-.extern UserChar
+.section .data
 
+    UserChar: .byte 0 #char used by ReadUserInput
+
+	StrEscapeStart:   .byte 0x1b,'['
+	StrEscapeMiddle:  .ascii "}#{"
+	StrEscapeEnd:     .byte 'B'
+	StrZero:          .byte '0'
+    
+    StrGoDown999Cursor:  .byte 0x1b,'[','9','9','9','B' # 6 bytes
+    StrGoUp1Cursor:   .byte 0x1b,'[','1','A' 			# 4 bytes
+    StrNewLine:       .byte 10
+    StrGoRight999Cursor: .byte 0x1b,'[','9','9','9','C' # 6 bytes
+    StrPosReport:     .byte 0x1b,'[','6','n'         # 4 bytes
+    StrClearLine:     .byte	0x1b,'[','2','K'	     # 4 bytes
+    StrClearScreen:   .byte 0x1B, 0x5B, 0x32, 0x4A   # 4 bytes
+    StrHomePos:       .byte 0x1b,'[','H'             # 3 bytes
+    StrClearBehind:   .byte 0x1b,'[','1','J'         # 4 bytes
+    StrStorePos:      .byte 0x1b,' ','7'             # 3 bytes
+    StrLoadPos:       .byte 0x1b,' ','8'             # 3 bytes
+
+    #colors
+    StrColorFBlack:   .byte 0x1B,'[','3','0','m'
+    StrColorFRed:     .byte 0x1B,'[','3','1','m'
+    StrColorFBGreen:  .byte 0x1B,'[','3','2','m'
+    StrColorFYellow:  .byte 0x1B,'[','3','3','m'
+    StrColorFBlue:    .byte 0x1B,'[','3','4','m'
+    StrColorFMagenta: .byte 0x1B,'[','3','5','m'
+    StrColorFCyan:    .byte 0x1B,'[','3','6','m'
+    StrColorFWhite:   .byte 0x1B,'[','3','7','m'
+
+	StrColorBBlack:   .byte 0x1B,'[','4','0','m'
+    StrColorBRed:     .byte 0x1B,'[','4','1','m'
+    StrColorBBGreen:  .byte 0x1B,'[','4','2','m'
+    StrColorBYellow:  .byte 0x1B,'[','4','3','m'
+    StrColorBBlue:    .byte 0x1B,'[','4','4','m'
+    StrColorBMagenta: .byte 0x1B,'[','4','5','m'
+    StrColorBCyan:    .byte 0x1B,'[','4','6','m'
+    StrColorBWhite:   .byte 0x1B,'[','4','7','m'
+    
+    StrColorReset:    .byte 0x1B,'[','0','m'
+   
+.section .bss
+
+	OriginalTerminalSettings: .skip 60# settings for the terminal given by ioctl 
+	TerminalSettings: .skip 60       # settings for the terminal used by ioctl 
+	PosReportBuffer: .skip 10        # used for getting terminal dimensions
+
+#function defintions
+.section .text
 
 GetSizeTerminal:
 # function that manually stores the size of the terminal

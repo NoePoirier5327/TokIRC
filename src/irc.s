@@ -96,16 +96,6 @@
 		.int 0
 	#/*used by irc.s*/
 
-
-
-	#/*used by C_parser*/
-    .global CurrentChannel
-    .global StrPRIVMSG
-
-	CurrentChannel: .ascii "#the-dudes               " # 25 bytes max
-	StrPRIVMSG: .ascii "PRIVMSG "# 8 bytes
-	#/*used by C_parser*/
-
 .section .bss
 
 	#/ UNITILIASED DATA /
