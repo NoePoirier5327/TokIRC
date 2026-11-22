@@ -106,65 +106,6 @@
 	StrPRIVMSG: .ascii "PRIVMSG "# 8 bytes
 	#/*used by C_parser*/
 
-	
-	#/*used by stdinout.s*/	
-	#ESCAPE CODES
-
-	#for moving the cursor aorund a certain coordinate
-    .global StrGoDown999Cursor
-    .global StrGoUp1Cursor
-    .global StrNewLine
-    .global StrGoRight999Cursor
-    .global UserChar
-
-    UserChar: .byte 0 #char used by ReadUserInput
-
-	StrEscapeStart:   .byte 0x1b,'['
-	StrEscapeMiddle:  .ascii "}#{"
-	StrEscapeEnd:     .byte 'B'
-	StrZero:          .byte '0'
-    
-    StrGoDown999Cursor:  .byte 0x1b,'[','9','9','9','B' # 6 bytes
-    StrGoUp1Cursor:   .byte 0x1b,'[','1','A' 			# 4 bytes
-    StrNewLine:       .byte 10
-    StrGoRight999Cursor: .byte 0x1b,'[','9','9','9','C' # 6 bytes
-    .global StrPosReport
-    StrPosReport:     .byte 0x1b,'[','6','n'         # 4 bytes
-    StrClearLine:     .byte	0x1b,'[','2','K'	     # 4 bytes
-    .global StrClearScreen
-    StrClearScreen:   .byte 0x1B, 0x5B, 0x32, 0x4A   # 4 bytes
-    StrHomePos:       .byte 0x1b,'[','H'             # 3 bytes
-    StrClearBehind:   .byte 0x1b,'[','1','J'         # 4 bytes
-    StrStorePos:      .byte 0x1b,' ','7'             # 3 bytes
-    StrLoadPos:       .byte 0x1b,' ','8'             # 3 bytes
-
-    #colors
-    StrColorFBlack:   .byte 0x1B,'[','3','0','m'
-    StrColorFRed:     .byte 0x1B,'[','3','1','m'
-    StrColorFBGreen:  .byte 0x1B,'[','3','2','m'
-    .global StrColorFYellow
-    StrColorFYellow:  .byte 0x1B,'[','3','3','m'
-    .global StrColorFBlue
-    StrColorFBlue:    .byte 0x1B,'[','3','4','m'
-    StrColorFMagenta: .byte 0x1B,'[','3','5','m'
-    StrColorFCyan:    .byte 0x1B,'[','3','6','m'
-    StrColorFWhite:   .byte 0x1B,'[','3','7','m'
-
-	StrColorBBlack:   .byte 0x1B,'[','4','0','m'
-    StrColorBRed:     .byte 0x1B,'[','4','1','m'
-    StrColorBBGreen:  .byte 0x1B,'[','4','2','m'
-    StrColorBYellow:  .byte 0x1B,'[','4','3','m'
-    StrColorBBlue:    .byte 0x1B,'[','4','4','m'
-    StrColorBMagenta: .byte 0x1B,'[','4','5','m'
-    StrColorBCyan:    .byte 0x1B,'[','4','6','m'
-    StrColorBWhite:   .byte 0x1B,'[','4','7','m'
-    
-    .global StrColorReset
-    StrColorReset:    .byte 0x1B,'[','0','m'
-	#/*used by stdinout.s*/
-    
-	  
-				  
 .section .bss
 
 	#/ UNITILIASED DATA /
@@ -183,20 +124,11 @@
 
 	#used by GetSizeTerminal
     .global PosReportBuffer
-	PosReportBuffer: .skip 10        # used for getting terminal dimensions
 
     .global FirstNumber
 	FirstNumber:     .skip 30		   # number string given by report
     .global SecondNumber
 	SecondNumber:    .skip 3         #               "
-
-    .global OriginalTerminalSettings
-	OriginalTerminalSettings: .skip 60# settings for the terminal given by ioctl 
-
-    .global TerminalSettings
-	TerminalSettings: .skip 60       # settings for the terminal used by ioctl 
-
-
 
 # LABELS/FUNCTIONS
 
