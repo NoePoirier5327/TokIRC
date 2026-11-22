@@ -6,7 +6,6 @@
 
 #this file defines functions responsable for parsing and interpreting user commands
 
-.section .text
 
 .global ParseInput
 .global ParseInput
@@ -18,8 +17,15 @@
 .extern LastReadSize
 .extern UserBuffer
 .extern WriteToServer 
-.extern StrPRIVMSG
-.extern CurrentChannel
+
+# local variable
+.section .data
+
+	StrPRIVMSG: .ascii "PRIVMSG "# 8 bytes
+	CurrentChannel: .ascii "#the-dudes               " # 25 bytes max
+
+#function definitions 
+.section .text
 
 ParseInput:
 #main function that uses all the functions defined here to parse and treat user input
