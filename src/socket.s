@@ -19,8 +19,6 @@
 
 # external functions
 .extern SocketErrorCheck
-<<<<<<< HEAD
-=======
 .extern ConnectErrorCheck
 .extern CloseIfError
 .extern WriteErrorCheck
