@@ -60,14 +60,6 @@
 		.int 0
 	#/*used by irc.s*/
 
-.section .bss
-
-	#/ UNITILIASED DATA /
-    .global UserBuffer
-
-	UserBuffer:      .skip 1024      # buffer to store user input 
-
-
 # LABELS/FUNCTIONS
 
 .section .text

@@ -12,12 +12,12 @@
 .global FormatPRIVMSG
 .global LastInputSize
 .global BytesStdin
+.global UserBuffer
 
 .extern ReadUserInput
 .extern CheckIfCommand
 .extern LastInputSize
 .extern LastReadSize
-.extern UserBuffer
 .extern WriteToServer 
 
 # local variable
@@ -27,6 +27,11 @@
 	BytesStdin:      .quad 0         # number of available bytes in stdin
 	StrPRIVMSG: .ascii "PRIVMSG "# 8 bytes
 	CurrentChannel: .ascii "#the-dudes               " # 25 bytes max
+
+.section .bss
+
+    .global UserBuffer
+	UserBuffer:      .skip 1024      # buffer to store user input 
 
 #function definitions 
 .section .text
