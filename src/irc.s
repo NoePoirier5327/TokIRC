@@ -74,8 +74,6 @@
 	    .byte  185, 30, 166, 168 			  # 185.30.166.168
 	    .quad  0 	
 
-
-
     StrServerConnect: .ascii "connected to server!"# 20 bytes
 	StrSentThis:      .ascii "Sent This to server:"#   "
     StrClosedSocket:  .ascii "Closed Socket!      "#   "
@@ -109,9 +107,6 @@
     .global DataBuffer
 	DataBuffer:      .skip 1024      # buffer to store data received from server
 	
-    .global SocketFd
-	SocketFd:        .skip 8         # the socket file descriptor
-
 	#used by GetSizeTerminal
     .global PosReportBuffer
 

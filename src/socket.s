@@ -5,8 +5,6 @@
 
 # this file defines socket and networking functions 
 
-.section .text
-
 .global CreateSocket
 .global ConnectToAddress
 .global ReceiveData
@@ -15,7 +13,14 @@
 .global WriteToServer
 
 .extern SocketErrorCheck
-.extern SocketFd
+
+.section .bss
+
+    # the socket file descriptor
+	SocketFd:        .skip 8    
+
+.section .text
+
 CreateSocket:
 # this function opens a socket
 
