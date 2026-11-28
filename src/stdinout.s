@@ -60,6 +60,9 @@
 	TerminalSettings: .skip 60       # settings for the terminal used by ioctl 
 	PosReportBuffer: .skip 10        # used for getting terminal dimensions
 
+	FirstNumber:     .skip 30		   # number string given by report
+	SecondNumber:    .skip 3         #               "
+
 #function defintions
 .section .text
 

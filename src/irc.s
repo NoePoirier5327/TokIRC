@@ -51,7 +51,6 @@
 
 	#/ INITILIASED DATA /
 
-
 	variable:     .quad 0                     # debug variable
 
     .global LastInputSize
@@ -81,14 +80,6 @@
 	
     .global DataBuffer
 	DataBuffer:      .skip 1024      # buffer to store data received from server
-	
-	#used by GetSizeTerminal
-    .global PosReportBuffer
-
-    .global FirstNumber
-	FirstNumber:     .skip 30		   # number string given by report
-    .global SecondNumber
-	SecondNumber:    .skip 3         #               "
 
 # LABELS/FUNCTIONS
 
