@@ -53,10 +53,6 @@
 
 	variable:     .quad 0                     # debug variable
 
-    .global LastReadSize
-	LastReadSize:    .quad 0         # size of last string read by ReadData
-
-
 	#/*used by irc.s*/
 	timespec:							  #timespec strcut (for nanosleep syscall)
 		.int 5							  #time_t     tv_sec;   /* Seconds */
@@ -73,9 +69,6 @@
 	UserBuffer:      .skip 1024      # buffer to store user input 
 
 	temp:            .skip 8  # used for general use in functions, should be initilised inside function and not reused
-	
-    .global DataBuffer
-	DataBuffer:      .skip 1024      # buffer to store data received from server
 
 # LABELS/FUNCTIONS
 

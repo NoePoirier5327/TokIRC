@@ -5,15 +5,14 @@
 # it uses linux syscalls
 
 #this file defines functions responsable for parsing and interpreting server responses
-.section .text
 
 .global ParseServerResponse
 .global AutoPong
 .global SendResponseToServer
+.global LastReadSize
 
 .extern Databuffer
 .extern ReceiveData
-.extern LastReadSize
 .extern LastInputSize
 .extern SocketFd
 .extern WriteErrorCheck
@@ -21,6 +20,18 @@
 .extern StrSentThis
 .extern StrColorReset
 .extern PrintData
+
+.section .data
+
+    # size of last string read by ReadData
+	LastReadSize:    .quad 0        
+
+.section .bss
+
+    # buffer to store data received from server
+	DataBuffer:      .skip 1024      
+
+.section .text
 
 ParseServerResponse:
 #main function that uses all the functions defined here to parse and treat server output
