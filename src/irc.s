@@ -54,37 +54,12 @@
 
 	variable:     .quad 0                     # debug variable
 
-	#/*used by socket.s*/
-    .global ipAddress
-    .global sockaddr
-    .global StrServerConnect
-    .global StrSentThis
-    .global StrClosedSocket
-    .global StrGoodBye
     .global LastInputSize
     .global LastReadSize
     .global BytesStdin
-
-
-	ipAddress:    .byte 10, 227, 28, 30       # the server's Ip address
-		
-	sockaddr:                             # sockaddr struct (for connect syscall)
-		.word 2                  			  # AF_INET
-	    .byte 0x1A, 0x0B         			  # port 6667, network byte order 
-	    .byte  185, 30, 166, 168 			  # 185.30.166.168
-	    .quad  0 	
-
-    StrServerConnect: .ascii "connected to server!"# 20 bytes
-	StrSentThis:      .ascii "Sent This to server:"#   "
-    StrClosedSocket:  .ascii "Closed Socket!      "#   "
-    StrGoodBye:       .ascii "GoodBye!            "#   "
-	#/*used by socket.s*/
-
-
 	LastInputSize:  .quad 0                   # size of last input done by user	
 	LastReadSize:    .quad 0         # size of last string read by ReadData
 	BytesStdin:      .quad 0         # number of available bytes in stdin
-
 
 
 	#/*used by irc.s*/

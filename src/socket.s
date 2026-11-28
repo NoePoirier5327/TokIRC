@@ -5,14 +5,48 @@
 
 # this file defines socket and networking functions 
 
+# global functions
 .global CreateSocket
 .global ConnectToAddress
 .global ReceiveData
 .global ReadData
-.global CloseSocket
 .global WriteToServer
+.global CloseSocket
 
+#global variables
+.global ipAddress
+.global sockaddr
+
+# external functions
 .extern SocketErrorCheck
+<<<<<<< HEAD
+=======
+.extern ConnectErrorCheck
+.extern CloseIfError
+.extern WriteErrorCheck
+
+#external variables
+.extern StrColorReset
+.extern StrColorFBlue
+.extern UserBuffer
+.extern LastInputSize
+.extern DataBuffer
+.extern LastReadSize
+
+.section .data
+
+    StrServerConnect: .ascii "connected to server!"# 20 bytes
+	StrSentThis:      .ascii "Sent This to server:"#   "
+    StrClosedSocket:  .ascii "Closed Socket!      "#   "
+    StrGoodBye:       .ascii "GoodBye!            "#   "
+
+	ipAddress:    .byte 10, 227, 28, 30       # the server's Ip address
+
+	sockaddr:                             # sockaddr struct (for connect syscall)
+		.word 2                  			  # AF_INET
+	    .byte 0x1A, 0x0B         			  # port 6667, network byte order 
+	    .byte  185, 30, 166, 168 			  # 185.30.166.168
+	    .quad  0 	
 
 .section .bss
 
@@ -31,8 +65,6 @@ CreateSocket:
 
 	ret
 
-.extern ConnectErrorCheck
-.extern StrServerConnect
 ConnectToAddress:
 # this function tries to connect to a server address pointed to by the sockaddr struct
 
@@ -44,8 +76,6 @@ ConnectToAddress:
 
 	ret
 
-.extern DataBuffer
-.extern LastReadSize
 ReceiveData:
 # this function receives data from open server socket using recv syscall and stores it in DataBuffer
 
@@ -68,8 +98,6 @@ ReceiveData:
 		mov [LastReadSize], rax
 		ret
 
-.extern CloseIfError
-.extern WriteErrorCheck
 ReadData:
 
 	read [SocketFd], DataBuffer, 1024   #receive data with read syscall
@@ -78,11 +106,6 @@ ReadData:
 	ret
 
 
-.extern LastInputSize
-.extern UserBuffer
-.extern StrColorFBlue
-.extern StrColorReset
-.extern StrSentThis
 WriteToServer:
 
 	lea rax, [rip+UserBuffer]               					#compare the last input char to '\n'
@@ -116,7 +139,6 @@ WriteToServer:
 		ret  											# do nothing
 	
 
-.extern StrClosedSocket
 CloseSocket:
 
 	#close socketFd
