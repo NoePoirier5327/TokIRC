@@ -10,6 +10,8 @@
 .global ParseInput
 .global ParseInput
 .global FormatPRIVMSG
+.global LastInputSize
+.global BytesStdin
 
 .extern ReadUserInput
 .extern CheckIfCommand
@@ -21,6 +23,8 @@
 # local variable
 .section .data
 
+	LastInputSize:  .quad 0                   # size of last input done by user	
+	BytesStdin:      .quad 0         # number of available bytes in stdin
 	StrPRIVMSG: .ascii "PRIVMSG "# 8 bytes
 	CurrentChannel: .ascii "#the-dudes               " # 25 bytes max
 

@@ -53,12 +53,8 @@
 
 	variable:     .quad 0                     # debug variable
 
-    .global LastInputSize
     .global LastReadSize
-    .global BytesStdin
-	LastInputSize:  .quad 0                   # size of last input done by user	
 	LastReadSize:    .quad 0         # size of last string read by ReadData
-	BytesStdin:      .quad 0         # number of available bytes in stdin
 
 
 	#/*used by irc.s*/
