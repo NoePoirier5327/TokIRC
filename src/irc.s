@@ -68,7 +68,6 @@
 
 	UserBuffer:      .skip 1024      # buffer to store user input 
 
-	temp:            .skip 8  # used for general use in functions, should be initilised inside function and not reused
 
 # LABELS/FUNCTIONS
 
