@@ -1,7 +1,7 @@
 
-# this is the makefile for the IRCletto project 
+# this is the makefile for the TokIRC project 
 
-APP   = ./bin/IRCletto
+APP   = ./bin/TokIRC
 MAIN  = irc.s
 OTHER = S_parser.s C_parser.s args.s error.s socket.s stdinout.s  
 .PHONY: all run debug
