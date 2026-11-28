@@ -64,7 +64,6 @@
 
 	#/ UNITILIASED DATA /
     .global UserBuffer
-    .global temp
 
 	UserBuffer:      .skip 1024      # buffer to store user input 
 
