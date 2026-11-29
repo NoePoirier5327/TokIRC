@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<head>
+    <title>TokIRC</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/ryanoasis/nerd-fonts@latest/css/proto-nerd-font.css">
+</head>
+<body>
+    <a class="logo" href="../index.html">
+        <img src="./assets/logo_white.png" alt="TokIRC logo" />
+    </a>
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="https://github.com/felsnerfelipe/tokIRC" class="nav-link">Source</a></li>
+            <li><a href="./download.html" class="nav-link">Téléchargement</a></li>
+            <li><a href="./about.html" class="nav-link">A propos</a></li>
+        </ul>
+        <div class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+    <div class="container">
+        <br>
+        <h1>Téléchargez sur GitHub :</h1>
+        <p>Vous pouvez télécharger le binaire de TokIRC depuis le dépôt officiel GitHub de TokIRC: </p>
+        <a href="https://github.com/felsnerfelipe/tokIRC" target="_blank" rel="noopener noreferrer">Télécharger avec GitHub (https://github.com/felsnerfelipe/tokIRC)</a>
+    </div>
+
+    <footer class="footer">© 2026 Felsner Felipe · <a href="../LICENSE" >MIT License</a></footer>
+
+    <script>
+        // 1. Gestion du menu Hamburger (mobile)
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 2. Gestion automatique de la page active dans la navbar
+        document.addEventListener("DOMContentLoaded", function() {
+            let cheminActuel = window.location.pathname.split("/").pop();
+
+            if (cheminActuel === "" || cheminActuel === "/") {
+                cheminActuel = "index.html";
+            }
+
+            const liens = document.querySelectorAll(".nav-link");
+            liens.forEach(lien => {
+                let hrefLien = lien.getAttribute("href");
+                
+                if (hrefLien === cheminActuel) {
+                    lien.classList.add("active");
+                }
+            });
+        });
+    </script>
+</body>
